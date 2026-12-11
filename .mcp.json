@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agent-db": {
+      "command": "node",
+      "args": ["dist/index.js"],
+      "env": { "MCP_CLIENT_ID": "1" }
+    }
+  }
+}

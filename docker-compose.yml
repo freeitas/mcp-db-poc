@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: poc
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "54329:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # TCP check: during init Postgres only listens on the socket, so this waits for the seed.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d poc"]
+      interval: 2s
+      retries: 15
